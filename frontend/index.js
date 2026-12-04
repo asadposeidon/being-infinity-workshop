@@ -1,40 +1,43 @@
-var users = [
-    {
-        "name" : "John Doe",
-        "gender" : "Male",
-        "image" : "john.png"
-    },
-    {
-        "name" : "Jane Doe",
-        "gender" : "Female",
-        "image" : "jane.png"
-    }
-]
-var curid = 0;
-function toggleuser(){
-    curid = (curid+1)%users.length;
-    var userimage = document.getElementById("user-image")
-    var username = document.getElementById("user-name")
-    var usergender = document.getElementById("user-gender")
-    userimage.src = users[curid].image;
-    username.innerHTML = users[curid].name;
-    usergender.innerHTML = users[curid].gender;
-}
-function randomuser(){
-    fetch("https://randomuser.me/api/")
-    .then(function(res){
-        return res.json();
-    })
-    .then(function(data){
-    var userimage = document.getElementById("user-image")
-    var username = document.getElementById("user-name")
-    var usergender = document.getElementById("user-gender")
-    userimage.src = data.results[0].picture.large;
-    username.innerHTML = data.results[0].name.first+" "+data.results[0].name.last;
-    usergender.innerHTML = data.results[0].gender;
+//alert("Welcome to Workshop 6");
+var users=[{
+    "name":"Ayub",
+    "gender":"male",
+    "image":"john.png"
+},
 
-    })
-    .catch(function(err){
-        console.log(err)
-    })
+{
+    "name":"OMar",
+    "gender":"female",
+    "image":"jane.png"
+}
+]
+
+var curId=0;
+function toggleImage(){
+    curId=(curId+1)%users.length;
+
+    var image=document.getElementById("user-image");
+    var name=document.getElementById("user-name");
+    var gender=document.getElementById("user-gender");
+
+    
+    image.src=users[curId].image;
+    name.innerHTML=users[curId].name;
+    gender.innerHTML=users[curId].gender;
+}
+
+function RandomUser(){
+    var url="https://randomuser.me/api/";
+    fetch(url)
+        .then(response => response.json())
+        .then(data => {
+            var image=document.getElementById("user-image");
+            var name=document.getElementById("user-name");
+            var gender=document.getElementById("user-gender");
+
+            image.src=data.results[0].picture.medium;
+            name.innerHTML=data.results[0].name.first + " " + data.results[0].name.last;
+            gender.innerHTML=data.results[0].gender;
+        }); 
+        
 }
